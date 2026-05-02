@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "valuagent": {
+      "command": "python",
+      "args": ["-m", "valuagent.mcp"],
+      "cwd": "REPLACE_WITH_ABSOLUTE_PATH_TO_code_DIRECTORY"
+    }
+  }
+}

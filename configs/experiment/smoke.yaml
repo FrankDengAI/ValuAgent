@@ -1,0 +1,38 @@
+defaults:
+  - /model@model: valuagent
+  - /data@data: synthetic
+  - /trainer@trainer: default
+  - /paths@paths: default
+
+seed: 7
+device: cpu
+output_dir: outputs/smoke
+
+paths:
+  run_id: smoke
+
+model:
+  ddvr:
+    d_f: 64
+    d_c: 64
+    decoder_channels: [128, 64, 32, 16]
+    timm_variant: vit_tiny_patch16_224.augreg_in21k
+    pretrained: false
+  vcci:
+    d_model: 64
+    n_heads: 2
+  ucgb:
+    d_agg: 64
+
+data:
+  train_samples: 64
+  val_samples: 32
+  test_samples: 32
+
+trainer:
+  batch_size: 8
+  accum_steps: 1
+
+optim:
+  max_epochs: 1
+  lr: 1.0e-4

@@ -1,0 +1,10 @@
+root: ""
+train_samples: 2048
+val_samples: 256
+test_samples: 256
+num_workers: 0
+pin_memory: false
+max_images_per_listing: 6
+spec_dim: 25
+accessory_dim: 8
+synthetic_seed: 123

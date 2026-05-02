@@ -1,0 +1,10 @@
+batch_size: 256
+accum_steps: 1
+amp: true
+consistency_passes: 5
+log_every: 50
+eval_every: 1
+checkpoint_every: 1
+keep_last_k: 3
+use_wandb: false
+wandb_project: valuagent

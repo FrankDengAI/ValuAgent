@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "description": "Example manifest listing shard filenames under data/raw/ (you replace with real paths).",
+  "splits": {
+    "train": ["shard_train_000.jsonl"],
+    "val": ["shard_val_000.jsonl"],
+    "test": ["shard_test_000.jsonl"]
+  }
+}

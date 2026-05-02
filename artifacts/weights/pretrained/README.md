@@ -1,0 +1,1 @@
+Place optional downloaded backbones here (e.g., mirrored `timm` weights) and point `TORCH_HOME` or `HF_HOME` if your cluster policy requires a local cache. Nothing in this folder is committed except this README.

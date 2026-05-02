@@ -1,0 +1,67 @@
+name: valuagent
+num_classes: 4
+image_size: 224
+
+ablation:
+  no_ddvr: false
+  no_vcci: false
+  no_ucgb: false
+bert_pretrained: bert-base-uncased
+text_max_length: 128
+
+ddvr:
+  backbone: vit_base_patch16_224
+  pretrained: true
+  timm_variant: vit_base_patch16_224.augreg_in21k
+  d_v: 768
+  d_f: 256
+  d_c: 256
+  decoder_channels: [256, 128, 64, 32]
+  price_margin: 1.0
+  delta_yuan: 200.0
+
+vcci:
+  d_model: 256
+  n_heads: 4
+  dropout: 0.1
+  modalities: [v, t, num]
+  tau_causal: 0.1
+  dag_init_scale: 0.05
+  # Training-time soft sparsity on incoming edges (0 disables; aligns with sparse Pa(m) intuition).
+  parent_edge_floor: 0.0
+
+ucgb:
+  d_agg: 256
+  K: 4
+  gamma: 0.5
+  lambda_interval: 1.5
+  grade_price_lo: [5200.0, 4200.0, 2800.0, 1200.0]  # S,A,B,C market band lowers (CNY), illustrative
+  grade_price_hi: [6800.0, 5400.0, 3800.0, 2200.0]
+
+loss:
+  lambda_DDVR: 0.5
+  alpha1_style: 0.3
+  alpha2_recon: 0.2
+  lambda_cf: 0.4
+  lambda_ord: 0.3
+  mu_dag: 1.0
+  edl_annealing_steps: 20000
+  cf_eps: [0.02, 0.02, 0.02]
+
+lagrangian:
+  rho: 0.1
+  dual_lr: 0.01
+  h_tol: 0.05
+
+optim:
+  name: adamw
+  lr: 3.0e-4
+  weight_decay: 0.05
+  betas: [0.9, 0.999]
+  warmup_epochs: 2
+  max_epochs: 40
+  grad_clip_norm: 1.0
+
+ema:
+  enabled: true
+  decay: 0.999

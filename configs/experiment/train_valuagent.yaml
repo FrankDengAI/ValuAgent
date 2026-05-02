@@ -1,0 +1,20 @@
+defaults:
+  - /model@model: valuagent
+  - /data@data: synthetic
+  - /trainer@trainer: default
+  - /paths@paths: default
+
+seed: 42
+device: cuda
+output_dir: outputs/valuagent_full
+
+data:
+  train_samples: 820000
+  val_samples: 90000
+  test_samples: 90000
+  num_workers: 8
+  pin_memory: true
+
+trainer:
+  batch_size: 256
+  accum_steps: 1

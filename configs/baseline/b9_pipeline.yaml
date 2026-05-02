@@ -1,0 +1,8 @@
+defaults:
+  - /model@model: valuagent
+  - /data@data: synthetic
+  - /trainer@trainer: default
+  - /paths@paths: default
+
+model:
+  name: b9_pipeline

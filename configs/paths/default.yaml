@@ -1,0 +1,6 @@
+artifacts_root: artifacts
+checkpoints_subdir: checkpoints
+dummy_weights_subdir: weights/dummy
+logs_subdir: logs
+exports_subdir: exports
+run_id: default_run

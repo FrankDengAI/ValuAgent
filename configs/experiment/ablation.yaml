@@ -1,0 +1,12 @@
+defaults:
+  - /model@model: valuagent
+  - /data@data: synthetic
+  - /trainer@trainer: default
+  - /paths@paths: default
+
+seed: 42
+device: cuda
+output_dir: outputs/ablation
+
+trainer:
+  batch_size: 128
