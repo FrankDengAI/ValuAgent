@@ -23,8 +23,8 @@
 <table>
   <tr>
     <td align="center" width="100%">
-      <a href="docs/assets/figure1-overview.svg">
-        <img src="docs/assets/figure1-overview.svg" width="98%" alt="Figure 1 — ValuAgent pipeline overview"/>
+      <a href="readme-assets/figure1-overview.svg">
+        <img src="./readme-assets/figure1-overview.svg" width="98%" alt="Figure 1 — ValuAgent pipeline overview"/>
       </a>
       <p align="center"><sub><b>Figure 1.</b> Listing-level multimodal signals pass through <b>DDVR</b> (disentangled vision), <b>VCCI</b> (DAG-guided fusion + counterfactuals), and <b>UCGB</b> (Dirichlet evidence + ordinal pricing) to obtain a <b>grade distribution</b>, <b>uncertainty</b> summaries (aleatoric / epistemic), and a calibrated <b>price interval</b> <code>[v_lo, v_hi]</code>.</sub></p>
     </td>
@@ -34,6 +34,7 @@
 <br/>
 
 **[Overview](#overview)** ·
+**[Live demo](#live-demo)** ·
 **[Highlights](#highlights)** ·
 **[Architecture](#architecture)** ·
 **[Install](#install)** ·
@@ -46,6 +47,20 @@
 <br/>
 
 </div>
+
+[![Live demo](https://img.shields.io/badge/live_demo-coming_soon-8b949e?style=for-the-badge)](https://github.com/FrankDengAI/ValuAgent#live-demo)
+
+---
+
+## Live demo
+
+A hosted **interactive demo** (Gradio / Streamlit / static site) will be linked here after deployment.
+
+| Status | URL |
+|:--|:--|
+| **Planned** | Replace `TBD` below and update the badge link above. |
+
+**Demo URL:** `TBD` — e.g. `https://your-demo.example.com`
 
 ---
 
@@ -71,7 +86,7 @@ ValuAgent follows a NeurIPS-style story: learn **what** drives grade and price (
 
 ## Architecture
 
-**Static diagram:** click Figure 1 above (vector SVG). **Interactive (GitHub renders Mermaid):**
+**Static diagram:** Figure 1 lives in [`readme-assets/figure1-overview.svg`](readme-assets/figure1-overview.svg) (vector SVG). **Interactive (GitHub renders Mermaid):**
 
 ```mermaid
 flowchart LR
@@ -116,8 +131,13 @@ Module map: [`docs/architecture.md`](docs/architecture.md) · Training call orde
 **1 · Clone & enter**
 
 ```bash
-git clone <YOUR_REPO_URL>.git
-cd code
+git clone https://github.com/FrankDengAI/ValuAgent.git
+cd ValuAgent
+```
+
+If this README lives in a nested `code/` folder in your clone, run `cd code` before creating the venv.
+
+```bash
 python -m venv .venv
 ```
 
@@ -180,6 +200,7 @@ code/
 ├── configs/        # model · data · trainer · experiment · baseline · paths
 ├── scripts/        # train · evaluate · debug_harness · run_mcp_server · figures · …
 ├── tests/
+├── readme-assets/  # README figures (Figure 1 SVG, future PNGs for GitHub)
 ├── docs/           # architecture · datasets · CALL_GRAPH · assets/
 ├── artifacts/      # checkpoints · weights/dummy · exports
 ├── data/           # README · manifests (raw/processed ignored by default)
@@ -233,12 +254,10 @@ Set `VALUAGENT_RUN_SLOW=1` to run tests that download **timm** + **BERT** weight
   title        = {ValuAgent: Causal Hierarchical Multimodal Reasoning for Intelligent Second-Hand Mobile Valuation},
   author       = {Anonymous},
   year         = {2026},
-  howpublished = {\url{<YOUR_REPO_URL>}},
+  howpublished = {\url{https://github.com/FrankDengAI/ValuAgent}},
   note         = {Research code release}
 }
 ```
-
-Replace `<YOUR_REPO_URL>` with your public repository URL.
 
 ---
 
